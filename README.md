@@ -1,34 +1,22 @@
-# Papillons
+# papllions
 
-Marketing site for Papillons, an interior design studio.
+site for papillon interiors (interior design studio, bengaluru).
 
-Built with TanStack Start (SSR) on React 19, TanStack Router, Tailwind CSS v4,
-shadcn/ui and Framer Motion. Server bundling is handled by Nitro.
-
-## Local development
+tanstack start (SSR) on react 19, tanstack router, tailwind v4, shadcn, framer motion. nitro does the server bundling.
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-
-```bash
-npm run build     # outputs Vercel Build Output API format to .vercel/output
-npm run preview   # serve the production build locally
+npm run build     # vercel build output -> .vercel/output
+npm run preview
 npm run test      # vitest
 ```
 
-To build a plain Node server instead of the Vercel target:
+want a plain node server instead of vercel?
 
 ```bash
 NITRO_PRESET=node-server npm run build
 node .output/server/index.mjs
 ```
 
-## Deployment
-
-Deployed on Vercel. The Nitro `vercel` preset writes `.vercel/output`, which
-Vercel picks up directly — no build settings or output directory to configure.
-Pushes to the default branch deploy automatically; pull requests get preview URLs.
+lives on vercel. nitro's `vercel` preset writes `.vercel/output` and vercel just picks it up, nothing to configure. push to the default branch = deploy, PRs get preview urls.
