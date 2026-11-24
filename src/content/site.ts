@@ -5,7 +5,7 @@
 export const site = {
   name: "Papillon Interiors",
   tagline: "The Design You Desire",
-  // PLACEHOLDER — replace with real contact details
+  // PLACEHOLDER - replace with real contact details
   email: "hello@papilloninteriors.com",
   phone: "+91 82176 45020",
   whatsapp: "+91 82176 45020", // e.g. "917483992418" — country code, no + or spaces
@@ -18,7 +18,7 @@ export const site = {
   isPlaceholder: true,
 };
 
-// PLACEHOLDER — services to be confirmed by Papillon Interiors before publishing
+// PLACEHOLDER - services to be confirmed by Papillon Interiors before publishing
 export const services = [
   { title: "Residential Interiors", body: "Whole-home design, from spatial planning to the final cushion." },
   { title: "Living Spaces", body: "Rooms for gathering, composed around light and conversation." },
@@ -37,7 +37,7 @@ export const journey = [
 
 /**
  * Genuine, authorised client testimonials only. Leave empty until Papillon Interiors
- * supplies approved feedback — the site shows a graceful empty state.
+ * supplies approved feedback - the site shows a graceful empty state.
  */
 export type Testimonial = { quote: string; name: string; project?: string };
 export const testimonials: Testimonial[] = [];

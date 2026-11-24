@@ -30,7 +30,7 @@ const P = (src: string, alt: string): ProjectImage => ({ src, alt, shape: "portr
 const S = (src: string, alt: string): ProjectImage => ({ src, alt, shape: "square" });
 
 /**
- * DEMONSTRATION CONTENT — replace with verified Papillons projects.
+ * DEMONSTRATION CONTENT - replace with verified Papillons projects.
  * Titles describe the concept only; no locations or clients are claimed.
  */
 export const projects: Project[] = [
