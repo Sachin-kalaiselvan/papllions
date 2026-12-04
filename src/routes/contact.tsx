@@ -5,6 +5,7 @@ import { z } from "zod";
 import { PageHero } from "@/components/site/PageHero";
 import { site } from "@/content/site";
 import { ease } from "@/components/site/Reveal";
+import { WA_CONSENT, sendEnquiry, utmFromUrl } from "@/lib/leads";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -40,15 +41,18 @@ const options = {
   budget: ["To be discussed", "Under ₹10 lakh", "₹10 – 25 lakh", "₹25 – 50 lakh", "₹50 lakh +"],
 };
 
-// The enquiry form is not yet connected to a delivery service.
-// Set to true once a backend endpoint is in place.
-const SUBMISSION_CONNECTED = false;
+// "₹10 – 25 lakh" -> "10-25 lakhs" so the pipeline can read it
+const budgetText = (b: string) =>
+  b === "To be discussed" ? "" : b.replace(/₹|\s/g, "").replace("–", "-").replace("lakh+", " lakhs and above").replace("lakh", " lakhs").replace("Under", "under ");
 
 function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState<Fields | null>(null);
+  const [sent, setSent] = useState<"idle" | "sending" | "ok" | "failed">("idle");
+  const [consent, setConsent] = useState(false);
+  const [consentErr, setConsentErr] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     const r = schema.safeParse(data);
@@ -61,7 +65,21 @@ function Contact() {
       return;
     }
     setErrors({});
-    setDone(r.data);
+    if (!consent) { setConsentErr(true); return; }
+    setConsentErr(false);
+    setSent("sending");
+    const d = r.data;
+    try {
+      await sendEnquiry({
+        name: d.name, email: d.email, phone: d.phone, locality: d.location, scope: d.projectType,
+        property_type: d.propertyType, budget: budgetText(d.budget),
+        message: `${d.brief}\n\nPrefers: ${d.contactMethod}`, utm: utmFromUrl(),
+      });
+      setSent("ok");
+    } catch {
+      setSent("failed");
+    }
+    setDone(d);
   };
 
   const mailto = done
@@ -87,17 +105,20 @@ function Contact() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }}
               role="status" className="border border-gold/60 bg-stone p-8 md:p-12">
               <span className="gold-rule" />
-              {SUBMISSION_CONNECTED ? (
-                <h2 className="mt-6 text-4xl">Thank you, {done.name.split(" ")[0]}.</h2>
+              {sent === "ok" ? (
+                <>
+                  <h2 className="mt-6 text-4xl">Thank you, {done.name.split(" ")[0]}.</h2>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">We'll message you on WhatsApp shortly to understand your home, then a designer will set up your consultation.</p>
+                </>
               ) : (
                 <>
                   <h2 className="mt-6 text-4xl">Almost there, {done.name.split(" ")[0]}.</h2>
                   <p className="mt-4 leading-relaxed text-muted-foreground">
-                    Online enquiries aren't connected yet, so your details have <strong>not</strong> been sent. Please send them by email — we've prepared the message for you.
+                    Our enquiry line didn't respond, so your details have <strong>not</strong> been sent. Send them by email instead, we've prepared the message for you.
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a href={mailto} className="btn-lux btn-green">Send by email</a>
-                    <button type="button" onClick={() => setDone(null)} className="btn-lux btn-outline-dark">Edit details</button>
+                    <button type="button" onClick={() => { setDone(null); setSent("idle"); }} className="btn-lux btn-outline-dark">Edit details</button>
                   </div>
                 </>
               )}
@@ -129,8 +150,13 @@ function Contact() {
                   className="field-lux resize-none" placeholder="Tell us about the space, how you'd like to use it, and your timeline." />
                 {errors.brief && <p id="e-brief" role="alert" className="mt-2 text-xs text-destructive">{errors.brief}</p>}
               </div>
+              <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-muted-foreground sm:col-span-2">
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[var(--bottle)]" />
+                <span>{WA_CONSENT}</span>
+              </label>
+              {consentErr && <p role="alert" className="-mt-4 text-xs text-destructive sm:col-span-2">Please tick the box so we can reach you on WhatsApp.</p>}
               <div className="sm:col-span-2">
-                <button type="submit" className="btn-lux btn-green w-full sm:w-auto">Send Enquiry</button>
+                <button type="submit" disabled={sent === "sending"} className="btn-lux btn-green w-full disabled:opacity-60 sm:w-auto">{sent === "sending" ? "Sending…" : "Send Enquiry"}</button>
               </div>
             </form>
           )}

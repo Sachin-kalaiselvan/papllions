@@ -8,7 +8,7 @@ export const site = {
   // PLACEHOLDER - replace with real contact details
   email: "hello@papilloninteriors.com",
   phone: "+91 82176 45020",
-  whatsapp: "+91 82176 45020", // e.g. "917483992418" — country code, no + or spaces
+  whatsapp: "918217645020", // e.g. "917483992418" — country code, no + or spaces
   address: "Studio address",
   hours: "Mon – Sat, 10:00 – 19:00",
   socials: [
