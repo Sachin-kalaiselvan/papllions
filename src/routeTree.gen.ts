@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CostEstimatorRouteImport } from './routes/cost-estimator'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as GallerySlugRouteImport } from './routes/gallery.$slug'
@@ -29,6 +30,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CostEstimatorRoute = CostEstimatorRouteImport.update({
+  id: '/cost-estimator',
+  path: '/cost-estimator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/cost-estimator': typeof CostEstimatorRoute
   '/gallery': typeof GalleryRouteWithChildren
   '/testimonials': typeof TestimonialsRoute
   '/gallery/$slug': typeof GallerySlugRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/cost-estimator': typeof CostEstimatorRoute
   '/gallery': typeof GalleryRouteWithChildren
   '/testimonials': typeof TestimonialsRoute
   '/gallery/$slug': typeof GallerySlugRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/cost-estimator': typeof CostEstimatorRoute
   '/gallery': typeof GalleryRouteWithChildren
   '/testimonials': typeof TestimonialsRoute
   '/gallery/$slug': typeof GallerySlugRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/cost-estimator'
     | '/gallery'
     | '/testimonials'
     | '/gallery/$slug'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/cost-estimator'
     | '/gallery'
     | '/testimonials'
     | '/gallery/$slug'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/cost-estimator'
     | '/gallery'
     | '/testimonials'
     | '/gallery/$slug'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  CostEstimatorRoute: typeof CostEstimatorRoute
   GalleryRoute: typeof GalleryRouteWithChildren
   TestimonialsRoute: typeof TestimonialsRoute
 }
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cost-estimator': {
+      id: '/cost-estimator'
+      path: '/cost-estimator'
+      fullPath: '/cost-estimator'
+      preLoaderRoute: typeof CostEstimatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -169,6 +189,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  CostEstimatorRoute: CostEstimatorRoute,
   GalleryRoute: GalleryRouteWithChildren,
   TestimonialsRoute: TestimonialsRoute,
 }
